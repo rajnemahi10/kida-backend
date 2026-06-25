@@ -1,0 +1,8 @@
+**/.git
+**/.DS_Store
+**/bazel-bin
+**/bazel-out
+**/bazel-testlogs
+**/bazel-dds
+**/.idea
+**/__pycache__

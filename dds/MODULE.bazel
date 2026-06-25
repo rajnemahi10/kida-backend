@@ -1,0 +1,35 @@
+module(
+    name = "dds",
+    version = "3.0.1"
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.18")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
+bazel_dep(name = "pybind11_bazel", version = "3.0.1")
+bazel_dep(name = "rules_python", version = "2.0.1")
+bazel_dep(name = "toolchains_llvm", version = "1.7.0")
+# WASM builds (//examples/wasm:*, //web:dds_mvp_wasm). If you bump this version,
+# rebuild and run web/update_wasm.sh; see docs/wasm_build.md and patch_mvp_wasm.py.
+bazel_dep(name = "emsdk", version = "5.0.7")
+
+# Use the host C++ toolchain on macOS so the built Python extension links
+# against the local system libc++ instead of a newer vendored runtime.
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    configure_coverage_tool = True,
+    is_default = True,
+    python_version = "3.12",
+)
+use_repo(python, "python_3_12")
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "pypi",
+    python_version = "3.12",
+    requirements_lock = "//web:requirements_lock.txt",
+)
+use_repo(pip, "pypi")
+
+register_toolchains("@emsdk//:all")

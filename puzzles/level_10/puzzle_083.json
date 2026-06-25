@@ -1,0 +1,38 @@
+{
+  "level": 10,
+  "puzzle": 83,
+  "start_side": "W",
+  "start_card": "ST",
+  "target_tricks": 3,
+  "trump": "NT",
+  "hands": {
+    "S": [
+      "SK",
+      "S7",
+      "S6",
+      "DA",
+      "D4"
+    ],
+    "W": [
+      "ST",
+      "S8",
+      "S4",
+      "DK",
+      "D2"
+    ],
+    "N": [
+      "D6",
+      "D7",
+      "S2",
+      "S9",
+      "SQ"
+    ],
+    "E": [
+      "D3",
+      "DQ",
+      "S3",
+      "SJ",
+      "SA"
+    ]
+  }
+}

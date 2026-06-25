@@ -1,0 +1,42 @@
+{
+  "level": 4,
+  "puzzle": 31,
+  "start_side": "N",
+  "start_card": null,
+  "target_tricks": 5,
+  "trump": "TRUMP",
+  "hands": {
+    "S": [
+      "S2",
+      "HA",
+      "HJ",
+      "H6",
+      "C4",
+      "C3"
+    ],
+    "W": [
+      "CQ",
+      "CJ",
+      "CT",
+      "C9",
+      "C8",
+      "D3"
+    ],
+    "N": [
+      "C6",
+      "C7",
+      "CK",
+      "CA",
+      "H9",
+      "HK"
+    ],
+    "E": [
+      "D2",
+      "C2",
+      "H7",
+      "H8",
+      "HT",
+      "HQ"
+    ]
+  }
+}

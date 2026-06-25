@@ -1,0 +1,30 @@
+{
+  "level": 2,
+  "puzzle": 35,
+  "start_side": "N",
+  "start_card": null,
+  "target_tricks": 1,
+  "trump": "NT",
+  "hands": {
+    "S": [
+      "HQ",
+      "H9",
+      "H4"
+    ],
+    "W": [
+      "HK",
+      "HT",
+      "H8"
+    ],
+    "N": [
+      "H2",
+      "H3",
+      "HJ"
+    ],
+    "E": [
+      "H6",
+      "H7",
+      "HA"
+    ]
+  }
+}

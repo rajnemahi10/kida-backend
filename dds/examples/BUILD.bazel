@@ -1,0 +1,320 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+load("//:CPPVARIABLES.bzl", "DDS_CPPOPTS", "DDS_LINKOPTS", "DDS_LOCAL_DEFINES")
+load("//:wasm_compat.bzl", "WASM_LINKOPTS")
+
+# Examples use legacy C-style code, so we need to suppress certain warnings
+EXAMPLES_CPPOPTS = DDS_CPPOPTS + select({
+    "//:build_windows": [],
+    "//:build_wasm": [],  # em++ has different warning flags
+    "//:debug_build_windows": [],
+    "//conditions:default": [
+        "-Wno-deprecated-declarations",
+        "-Wno-unused-variable",
+    ],
+})
+
+EXAMPLES_LOCAL_DEFINES = DDS_LOCAL_DEFINES + select({
+    "//:build_windows": ["_CRT_SECURE_NO_WARNINGS"],
+    "//:debug_build_windows": ["_CRT_SECURE_NO_WARNINGS"],
+    "//conditions:default": [],
+})
+
+# Emscripten link flags for examples built as WASM (see //examples/wasm).
+EXAMPLES_LINKOPTS_WASM = select({
+    "//:build_wasm": WASM_LINKOPTS,
+    "//conditions:default": [],
+})
+
+# Shared utilities used by all examples
+cc_library(
+    name = "hands",
+    srcs = ["hands.cpp"],
+    hdrs = ["hands.hpp"],
+    includes = ["."],
+    copts = EXAMPLES_CPPOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    visibility = ["//examples:__subpackages__"],
+    deps = [
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+# Example binaries
+cc_binary(
+    name = "puzzle_engine_tool",
+    srcs = ["puzzle_engine_tool.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "puzzle_engine_tool_partner_hidden",
+    srcs = ["puzzle_engine_tool_partner_hidden.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "puzzle_engine_cli",
+    srcs = ["puzzle_engine_cli.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "analyse_all_plays_bin",
+    srcs = ["analyse_all_plays_bin.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "analyse_all_plays_pbn",
+    srcs = ["analyse_all_plays_pbn.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "AnalysePlayBin",
+    srcs = ["analyse_play_bin.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS + EXAMPLES_LINKOPTS_WASM,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    visibility = ["//examples/wasm:__pkg__"],
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "analyse_play_pbn",
+    srcs = ["analyse_play_pbn.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "calc_all_tables",
+    srcs = ["calc_all_tables.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "calc_all_tables_pbn",
+    srcs = ["calc_all_tables_pbn.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "calc_dd_table",
+    srcs = ["calc_dd_table.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "calc_dd_table_pbn",
+    srcs = ["calc_dd_table_pbn.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS + EXAMPLES_LINKOPTS_WASM,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    visibility = ["//examples/wasm:__pkg__"],
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "dd_table_for_deal",
+    srcs = ["dd_table_for_deal.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "dealer_par",
+    srcs = ["dealer_par.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "par",
+    srcs = ["par.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "solve_all_boards",
+    srcs = ["solve_all_boards.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "solve_board",
+    srcs = ["solve_board.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS + EXAMPLES_LINKOPTS_WASM,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    visibility = ["//examples/wasm:__pkg__"],
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "solve_board_pbn",
+    srcs = ["solve_board_pbn.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "migration_example",
+    srcs = ["migration_example.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+    ],
+)
+
+cc_binary(
+    name = "calc_par_context_example",
+    srcs = ["calc_par_context_example.cpp"],
+    copts = EXAMPLES_CPPOPTS,
+    linkopts = DDS_LINKOPTS,
+    local_defines = EXAMPLES_LOCAL_DEFINES,
+    deps = [
+        ":hands",
+        "//library/src:dds",
+        "//library/src/api:api_definitions",
+        "//library/src/solver_context:solver_context",
+    ],
+)
+
+# Convenience target to build all native examples
+filegroup(
+    name = "all_examples",
+    srcs = [
+        ":analyse_all_plays_bin",
+        ":analyse_all_plays_pbn",
+        ":AnalysePlayBin",
+        ":analyse_play_pbn",
+        ":calc_all_tables",
+        ":calc_all_tables_pbn",
+        ":calc_dd_table",
+        ":calc_dd_table_pbn",
+        ":dd_table_for_deal",
+        ":calc_par_context_example",
+        ":dealer_par",
+        ":par",
+        ":puzzle_engine_cli",
+        ":puzzle_engine_tool",
+        ":solve_all_boards",
+        ":solve_board",
+        ":solve_board_pbn",
+        ":migration_example",
+    ],
+)
+
+# Backward-compatible alias; prefer //examples/wasm:all_examples_wasm.
+alias(
+    name = "all_examples_wasm",
+    actual = "//examples/wasm:all_examples_wasm",
+)

@@ -1,0 +1,38 @@
+{
+  "level": 4,
+  "puzzle": 20,
+  "start_side": "S",
+  "start_card": null,
+  "target_tricks": 5,
+  "trump": "NT",
+  "hands": {
+    "S": [
+      "S3",
+      "C2",
+      "DA",
+      "D4",
+      "D3"
+    ],
+    "W": [
+      "CK",
+      "C7",
+      "C3",
+      "DK",
+      "D2"
+    ],
+    "N": [
+      "DJ",
+      "DQ",
+      "C6",
+      "CQ",
+      "CA"
+    ],
+    "E": [
+      "D5",
+      "D6",
+      "C4",
+      "C5",
+      "S2"
+    ]
+  }
+}
